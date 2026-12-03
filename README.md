@@ -1,4 +1,4 @@
-# Dashboard météo — MVC simple avec Flask
+# Dashboard météo
 
 Ce projet lit `data/meteo.csv`, conserve la méthode de nettoyage originale, puis affiche cinq graphiques, des statistiques et des interprétations. Le code reste organisé en trois parties : **Model = `model.py`**, **Controller = `app.py`**, **View = templates HTML**. Il n'utilise ni lambda, ni Blueprint, ni base de données, ni JavaScript.
 
