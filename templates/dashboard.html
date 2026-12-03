@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Dashboard</title></head>
+<body>
+ <h1>Graphiques météo</h1>
+ <img src="{{ url_for('static', filename='plots/temperature.png') }}">
+ <img src="{{ url_for('static', filename='plots/pluie.png') }}">
+ <img src="{{ url_for('static', filename='plots/histogramme.png') }}">
+ <img src="{{ url_for('static', filename='plots/boxplot.png') }}">
+ <img src="{{ url_for('static', filename='plots/heatmap.png') }}">
+ <p><a href="/">Accueil</a></p>
+</body>
+</html>

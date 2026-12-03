@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Clean</title></head>
+<body>
+ <h1>Données nettoyées</h1>
+ <p>Nombre de lignes : {{ nb }}</p>
+ <p>Période : {{ debut }} - {{ fin }}</p>
+ <p>Villes : {{ villes | join(', ') }}</p>
+ {{ tableau | safe }}
+ <a href="/">Accueil</a>
+</body>
+</html>
