@@ -1,9 +1,7 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="UTF-8"><title>Data</title></head>
-<body>
- <h1>Données brutes</h1>
- {{ tableau | safe }}
- <a href="/">Accueil</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Données brutes · Météo{% endblock %}
+{% block content %}
+<p class="eyebrow">SOURCE CSV</p><h1>Données brutes</h1>
+<p class="subtitle">Aperçu des 30 premières lignes de <code>data/meteo.csv</code>, avant nettoyage.</p>
+<div class="table-panel" role="region" aria-label="Tableau des données brutes" tabindex="0">{{ tableau | safe }}</div>
+{% endblock %}

@@ -1,10 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="UTF-8"><title>Meteo</title></head>
-<body>
- <h1>Dashboard météo</h1>
- <a href="/data">Données brutes</a><br>
- <a href="/clean">Données nettoyées</a><br>
- <a href="/dashboard">Graphiques</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">OBSERVATOIRE MÉTÉO DU MAROC</p>
+    <h1>Des données brutes<br>aux tendances météo.</h1>
+    <p class="subtitle">Explore les observations, découvre le nettoyage des données et compare les villes à travers cinq graphiques.</p>
+    <a class="button" href="{{ url_for('dashboard') }}">Ouvrir le dashboard</a>
+</section>
+<section class="steps-grid" aria-label="Parcours des données">
+    <article class="stat-card"><h2>Observer</h2><p>Consulter les 30 premières lignes du fichier CSV original.</p><a href="{{ url_for('data') }}">Voir les données brutes</a></article>
+    <article class="stat-card"><h2>Préparer</h2><p>Examiner les données après le nettoyage et les valeurs complétées.</p><a href="{{ url_for('clean') }}">Voir les données nettoyées</a></article>
+    <article class="stat-card"><h2>Comprendre</h2><p>Filtrer par ville et lire les statistiques avec leurs interprétations.</p><a href="{{ url_for('dashboard') }}">Explorer les graphiques</a></article>
+</section>
+{% endblock %}

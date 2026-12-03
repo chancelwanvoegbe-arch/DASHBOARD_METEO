@@ -1,13 +1,37 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="UTF-8"><title>Dashboard</title></head>
-<body>
- <h1>Graphiques météo</h1>
- <img src="{{ url_for('static', filename='plots/temperature.png') }}">
- <img src="{{ url_for('static', filename='plots/pluie.png') }}">
- <img src="{{ url_for('static', filename='plots/histogramme.png') }}">
- <img src="{{ url_for('static', filename='plots/boxplot.png') }}">
- <img src="{{ url_for('static', filename='plots/heatmap.png') }}">
- <p><a href="/">Accueil</a></p>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Dashboard · Météo{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <div><p class="eyebrow">EXPLORER LES OBSERVATIONS</p><h1>La météo, en perspective.</h1><p class="subtitle">Températures, pluie et tendances des villes du Maroc.</p></div>
+    <span class="badge">Analyse descriptive</span>
+</section>
+<form class="filter-panel" action="{{ url_for('dashboard') }}" method="get">
+    <div><label for="ville">Ville à analyser</label><p>Une même sélection pour les cinq graphiques.</p></div>
+    <div class="filter-controls">
+        <select id="ville" name="ville">
+            <option value="">Toutes les villes</option>
+            {% for nom in villes %}<option value="{{ nom }}" {% if ville == nom %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+        </select>
+        <button type="submit">Appliquer</button>
+    </div>
+</form>
+{% if erreur %}<p class="notice" role="alert">{{ erreur }}</p>{% endif %}
+{% if statistiques %}
+<div class="section-heading"><h2>{{ ville or 'Toutes les villes' }}</h2><p>{{ statistiques.debut }} — {{ statistiques.fin }} · {{ statistiques.nb_lignes }} observations</p></div>
+<section class="stats-grid" aria-label="Statistiques de la sélection">
+    <article class="stat-card"><p>Température moyenne</p><strong>{{ statistiques.temperature_moyenne }} <span>°C</span></strong><small>Min. {{ statistiques.temperature_min }} °C · Max. {{ statistiques.temperature_max }} °C</small></article>
+    <article class="stat-card"><p>Pluie cumulée</p><strong>{{ statistiques.pluie_totale }} <span>mm</span></strong><small>Somme des observations sélectionnées</small></article>
+    <article class="stat-card"><p>Humidité moyenne</p><strong>{{ statistiques.humidite_moyenne }} <span>%</span></strong><small>Moyenne des mesures d'humidité</small></article>
+    <article class="stat-card"><p>Vent moyen</p><strong>{{ statistiques.vent_moyen }} <span>km/h</span></strong><small>Moyenne des vitesses enregistrées</small></article>
+</section>
+{% if not ville %}<p class="notice">La pluie cumulée additionne les mesures de toutes les villes. Elle ne représente pas la pluie tombée en un seul lieu. Les autres distributions regroupent aussi les observations des villes.</p>{% endif %}
+<section class="charts-grid" aria-label="Les cinq graphiques météo">
+    <article class="chart-card wide"><div class="chart-heading"><h2>Évolution des températures</h2><span>Au fil du temps</span></div><img src="{{ url_for('static', filename=graphiques.temperature, v=version) }}" alt="Courbe des températures par date pour {{ ville or 'chaque ville' }}"><p class="interpretation">{{ interpretations.temperature }}</p></article>
+    <article class="chart-card"><div class="chart-heading"><h2>Pluie par mois</h2><span>Cumuls</span></div><img src="{{ url_for('static', filename=graphiques.pluie, v=version) }}" alt="Diagramme des précipitations cumulées par mois"><p class="interpretation">{{ interpretations.pluie }}</p></article>
+    <article class="chart-card"><div class="chart-heading"><h2>Répartition des températures</h2><span>Fréquences</span></div><img src="{{ url_for('static', filename=graphiques.histogramme, v=version) }}" alt="Histogramme des températures en dix intervalles"><p class="interpretation">{{ interpretations.histogramme }}</p></article>
+    <article class="chart-card"><div class="chart-heading"><h2>Variations mensuelles</h2><span>Dispersion</span></div><img src="{{ url_for('static', filename=graphiques.boxplot, v=version) }}" alt="Boîtes à moustaches des températures par mois"><p class="interpretation">{{ interpretations.boxplot }}</p></article>
+    <article class="chart-card"><div class="chart-heading"><h2>Liens entre les mesures</h2><span>Corrélations</span></div><img src="{{ url_for('static', filename=graphiques.heatmap, v=version) }}" alt="Matrice des corrélations entre température, humidité, vent et pluie"><p class="interpretation">{{ interpretations.heatmap }}</p></article>
+</section>
+<p class="method-note">Les résultats décrivent ce fichier après nettoyage. Ils ne constituent pas des prévisions météorologiques.</p>
+{% elif not erreur %}<p class="notice">Aucune observation disponible dans le fichier.</p>{% endif %}
+{% endblock %}

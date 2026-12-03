@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head><meta charset="UTF-8"><title>Clean</title></head>
-<body>
- <h1>Données nettoyées</h1>
- <p>Nombre de lignes : {{ nb }}</p>
- <p>Période : {{ debut }} - {{ fin }}</p>
- <p>Villes : {{ villes | join(', ') }}</p>
- {{ tableau | safe }}
- <a href="/">Accueil</a>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Données nettoyées · Météo{% endblock %}
+{% block content %}
+<p class="eyebrow">PRÉPARATION DES OBSERVATIONS</p><h1>Données nettoyées</h1>
+<p class="subtitle">Les résultats de la méthode de nettoyage originale.</p>
+<div class="filter-panel"><p><strong>{{ nb_l }} lignes</strong><br>Du {{ debut.strftime('%d/%m/%Y') if nb_l else '—' }} au {{ fin.strftime('%d/%m/%Y') if nb_l else '—' }}</p><p><strong>Villes présentes</strong><br>{{ villes | join(', ') }}</p></div>
+<div class="table-panel" role="region" aria-label="Tableau des données nettoyées" tabindex="0">{{ tableau | safe }}</div>
+{% endblock %}
