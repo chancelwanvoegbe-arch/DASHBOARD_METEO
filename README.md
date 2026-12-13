@@ -760,11 +760,3 @@ Ces vérifications utilisent le client de test de Flask. Le rendu visuel et la m
 Pour vérifier à la main : choisir Fes, noter le nombre de lignes et la moyenne, puis choisir Rabat. Vérifier que le choix est conservé et que les cinq graphiques se rechargent. Revenir à « Toutes les villes ». Consulter `/clean` pour voir le nombre de lignes et `/data` pour retrouver les valeurs brutes.
 
 Le projet reste une application pédagogique locale. Les graphiques sont recalculés à chaque requête ; les images d'une même sélection sont remplacées. Les dossiers distincts séparent les villes, mais ne constituent pas une gestion des accès simultanés pour un serveur de production. `debug=True` est destiné au développement local.
-
-## 8. Présentation orale possible
-
-« J'ai séparé mon application en MVC. Mon Model `model.py` lit et nettoie les données, applique le filtre, calcule les statistiques et génère les graphiques. Mon Controller `app.py` reçoit la requête et appelle les fonctions du Model. Mes vues HTML affichent les résultats. J'ai conservé ma méthode de nettoyage originale. »
-
-« Quand je choisis une ville, mon formulaire envoie une requête GET avec son nom dans l'URL. Le Controller vérifie la ville puis demande au Model de sélectionner ses lignes. Les statistiques, les cinq graphiques et leurs explications utilisent ce même tableau filtré. »
-
-« Mon application décrit les observations du CSV. Elle ne prédit pas la météo. Le cumul de pluie de toutes les villes additionne plusieurs lieux, et une corrélation ne prouve pas une causalité. »
