@@ -148,7 +148,7 @@ sequenceDiagram
     end
 ```
 
-## 4. Chaque modification, en français simple
+## 4. Chaque modification
 
 ### `model.py` : le travail sur les données
 
